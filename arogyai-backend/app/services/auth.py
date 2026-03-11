@@ -20,6 +20,7 @@ async def register_user(payload: User):
         "age": payload.age,
         "gender": payload.gender,
         # "role": payload.role,
+        "phone": payload.phone,
         "email": email,
         "password": encrypted,
         "created_at": now,

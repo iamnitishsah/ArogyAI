@@ -6,6 +6,7 @@ class User(BaseModel):
     age: str
     gender: str
     # role: str
+    phone: str
     email: EmailStr
     password: str
 
