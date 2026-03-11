@@ -3,7 +3,7 @@ from pydantic import BaseModel, EmailStr
 
 class User(BaseModel):
     name: str
-    age: str
+    age: int
     gender: str
     # role: str
     phone: str
