@@ -13,12 +13,15 @@ async def register_user(payload: User):
     email = payload.email.strip().lower()
     await users.create_index("email", unique=True)
 
+    if not email.endswith("@gmail.com"):
+        return False, {"message": "Email address must end with @gmail.com"}
+
     encrypted = hash_password(payload.password)
 
     doc = {
         "name": payload.name,
         "age": payload.age,
-        "gender": payload.gender,
+        "gender": payload.gender.lower(),
         # "role": payload.role,
         "phone": payload.phone,
         "email": email,
