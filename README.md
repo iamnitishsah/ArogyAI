@@ -73,9 +73,9 @@ We optimize for:
                                      ▼
         ┌────────────────────────────────────────────────────┐
         │              Data Ingestion Layer                  │
-        │  - Parsers (PDF → structured)                     │
-        │  - API ingestion (labs, wearables)                │
-        │  - Validation & normalization                     │
+        │  - Parsers (PDF → structured)                      │
+        │  - API ingestion (labs, wearables)                 │
+        │  - Validation & normalization                      │
         └────────────────────────────────────────────────────┘
                                      │
                                      ▼
@@ -343,7 +343,7 @@ Contributions welcome in:
 
 # 📜 License
 
-> TBD
+> MIT License
 
 ---
 
