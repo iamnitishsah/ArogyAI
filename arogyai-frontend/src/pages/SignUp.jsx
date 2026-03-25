@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import AuthController from "../components/AuthContoller";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const SignUp = () => {
   const [signUpparams, setsignUpparams] = useState({
@@ -13,6 +14,8 @@ const SignUp = () => {
     password: "",
   });
 
+  const navigate = useNavigate();
+
   const handleSignup = async (data) => {
     setsignUpparams({
       data
@@ -21,9 +24,8 @@ const SignUp = () => {
 
     try{
       const response = await axios.post("https://arogyai.onrender.com/auth/register", 
+      data,
       {
-        data
-      }, {
         headers: {
           "Content-Type": "application/json",
         }
@@ -31,6 +33,8 @@ const SignUp = () => {
 
       );
       console.log("Signup Response:", response.data);
+
+      navigate("/me");
     } catch(error){
       console.error("Signup Error:", error);
     }
