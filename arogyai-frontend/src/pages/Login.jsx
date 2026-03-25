@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import AuthController from "../components/AuthContoller";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 const Login = ({ setIsAuthenticated }) => {
   const [loginparams, setLoginParams] = useState({
     email: "",
     password: "",
   });
+
+  const navigate = useNavigate();
 
   const handleLogin = async (data) => {
     setLoginParams(data);
@@ -13,16 +16,16 @@ const Login = ({ setIsAuthenticated }) => {
 
     try {
       const res = await axios.post("https://arogyai.onrender.com/auth/login",
-        {
-          email,
-          password
-        },
+        data,
         {
           headers: {
             "Content-Type": "application/json",
           }
         }
       )
+
+      navigate("/me");
+      setIsAuthenticated(true);
     } catch (error) {
       console.error("Login Error:", error);
     }
