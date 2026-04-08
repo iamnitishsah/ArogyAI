@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import AuthController from "../components/AuthContoller";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { setStoredSession, setStoredUser } from "@/lib/storage";
 const Login = ({ setIsAuthenticated }) => {
   const [loginparams, setLoginParams] = useState({
     email: "",
@@ -24,8 +25,16 @@ const Login = ({ setIsAuthenticated }) => {
         }
       )
 
+      const user = res.data?.response?.user ?? { email: data.email }
+      setStoredUser(user)
+      setStoredSession({
+        user_id: res.data?.response?.user_id,
+        access: res.data?.response?.access,
+        refresh: res.data?.response?.refresh,
+      })
+
       navigate("/me");
-      setIsAuthenticated(true);
+      setIsAuthenticated?.(true);
     } catch (error) {
       console.error("Login Error:", error);
     }

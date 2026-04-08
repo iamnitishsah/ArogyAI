@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import AuthController from "../components/AuthContoller";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { setStoredSession, setStoredUser } from "@/lib/storage";
 
 const SignUp = () => {
   const [signUpparams, setsignUpparams] = useState({
@@ -33,6 +34,17 @@ const SignUp = () => {
 
       );
       console.log("Signup Response:", response.data);
+
+      setStoredUser({
+        name: data.name,
+        age: data.age,
+        gender: data.gender,
+        phone: data.phone,
+        email: data.email,
+      })
+      setStoredSession({
+        user_id: response.data?.user_id,
+      })
 
       navigate("/me");
     } catch(error){
