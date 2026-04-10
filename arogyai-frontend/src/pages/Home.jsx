@@ -2,7 +2,7 @@ import React from "react";
 import Navbar from "../components/Navbar";
 import HighlightCards from "../components/HighlightCards";
 import HeroSection from "../components/HeroSection";
-import Footer from "../components/footer";
+import Footer from "../components/Footer";
 
 const Home  = () => {
   return (
