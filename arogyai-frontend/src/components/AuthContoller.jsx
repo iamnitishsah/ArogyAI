@@ -8,6 +8,7 @@ import { AlertCircleIcon, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
+import { useNavigate } from "react-router-dom";
 
 const AuthController = ({ authType, authparams }) => {
   const [isLogin, setIsLogin] = useState(authType === "login");
@@ -21,6 +22,8 @@ const AuthController = ({ authType, authparams }) => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isPasswordMismatch, setIsPasswordMismatch] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleLogin = (e) => {
     e.preventDefault();
     authparams({ email, password });
@@ -31,12 +34,7 @@ const AuthController = ({ authType, authparams }) => {
       setIsPasswordMismatch(true);
       return;
     }
-    console.log("Sign check",{name,
-      age,
-      gender,
-      phone,
-      email,
-      password})
+    console.log("Sign check", { name, age, gender, phone, email, password });
 
     authparams({
       name,
@@ -112,17 +110,18 @@ const AuthController = ({ authType, authparams }) => {
               />
               {/* <div>
                 <DOB dateofbirthparam={setDateOfBirth} />
-              </div> */}            
+              </div> */}
 
-              <Input
-                placeholder="Age"
-                type="number"
-                className="h-11"
-                value={age}
-                onChange={(e) => {
-                  setAge(Number(e.target.value));
-                }}
-              />
+              <div className="space-y-2">
+                <Label>Age</Label>
+                <Input
+                  placeholder="Age"
+                  type="number"
+                  className="h-11"
+                  value={age}
+                  onChange={(e) => setAge(Number(e.target.value))}
+                />
+              </div>
 
               <div className="space-y-3">
                 <Label>Gender</Label>
@@ -156,13 +155,12 @@ const AuthController = ({ authType, authparams }) => {
                 </RadioGroup>
               </div>
               <div className="space-y-3 border border-gray-300 rounded-lg p-2">
-              <PhoneInput
-                placeholder="Enter phone number"
-                value={phone}
-                onChange={setPhone}
-              />
+                <PhoneInput
+                  placeholder="Enter phone number"
+                  value={phone}
+                  onChange={setPhone}
+                />
               </div>
-              
 
               <Input
                 placeholder="Email"
@@ -217,12 +215,12 @@ const AuthController = ({ authType, authparams }) => {
                 </span>
                 <div className="flex-1 h-px bg-gray-300"></div>
               </div>
-              <button
-                onClick={() => setIsLogin(!isLogin)}
-                className="w-full text-indigo-600 font-medium hover:underline transition"
+              <Link
+                to="/login"
+                className="w-full text-indigo-600 font-medium hover:underline transition flex justify-center text-center"
               >
                 Login
-              </button>
+              </Link>
             </div>
           </form>
         )}
