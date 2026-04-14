@@ -1,63 +1,55 @@
-// import {
-//   Sidebar,
-//   SidebarContent,
-//   SidebarFooter,
-//   SidebarGroup,
-//   SidebarGroupContent,
-//   SidebarGroupLabel,
-//   SidebarMenu,
-//   SidebarMenuItem,
-//   SidebarMenuButton,
-// } from "@/components/ui/sidebar";
+import {
+	Sidebar,
+	SidebarContent,
+	SidebarFooter,
+	SidebarGroup,
+	SidebarGroupContent,
+	SidebarGroupLabel,
+	SidebarHeader,
+	SidebarMenu,
+	SidebarMenuButton,
+	SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import { Activity, FileText, LayoutDashboard, Lightbulb } from "lucide-react"
 
-// import { Home, User, Settings } from "lucide-react";
-// import { Link, useLocation } from "react-router-dom";
+const sections = [
+	{ key: "dashboard", title: "Dashboard", icon: LayoutDashboard },
+	{ key: "biomarkers", title: "Biomarkers", icon: Activity },
+	{ key: "recommendations", title: "Recommendations", icon: Lightbulb },
+	{ key: "reports", title: "Reports", icon: FileText },
+]
 
-// export function AppSidebar() {
-//   const location = useLocation();
+export function AppSidebar({ activeSection, onSelectSection }) {
+	return (
+		<Sidebar collapsible="icon">
+			<SidebarHeader>
+				<div className="px-2 py-2 text-lg font-semibold text-sidebar-foreground">ArogyAI</div>
+			</SidebarHeader>
 
-//   const menuItems = [
-//     { title: "Dashboard", icon: Home, url: "/dashboard" },
-//     { title: "Profile", icon: User, url: "/profile" },
-//     { title: "Settings", icon: Settings, url: "/settings" },
-//   ];
+			<SidebarContent>
+				<SidebarGroup>
+					<SidebarGroupLabel>Healthcare</SidebarGroupLabel>
+					<SidebarGroupContent>
+						<SidebarMenu>
+							{sections.map((section) => (
+								<SidebarMenuItem key={section.key}>
+									<SidebarMenuButton
+										isActive={activeSection === section.key}
+										onClick={() => onSelectSection(section.key)}
+									>
+										<section.icon />
+										<span>{section.title}</span>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+							))}
+						</SidebarMenu>
+					</SidebarGroupContent>
+				</SidebarGroup>
+			</SidebarContent>
 
-//   return (
-//     <Sidebar collapsible="icon">
-//       {/* HEADER */}
-//       <div className="p-4 text-lg font-bold">My App</div>
-
-//       {/* CONTENT */}
-//       <SidebarContent>
-//         <SidebarGroup>
-//           <SidebarGroupLabel>Application</SidebarGroupLabel>
-
-//           <SidebarGroupContent>
-//             <SidebarMenu>
-//               {menuItems.map((item) => (
-//                 <SidebarMenuItem key={item.title}>
-//                   <SidebarMenuButton
-//                     asChild
-//                     isActive={location.pathname === item.url}
-//                   >
-//                     <Link to={item.url}>
-//                       <item.icon />
-//                       <span>{item.title}</span>
-//                     </Link>
-//                   </SidebarMenuButton>
-//                 </SidebarMenuItem>
-//               ))}
-//             </SidebarMenu>
-//           </SidebarGroupContent>
-//         </SidebarGroup>
-//       </SidebarContent>
-
-//       {/* FOOTER */}
-//       <SidebarFooter>
-//         <div className="p-4 text-sm text-gray-500">
-//           © 2026 Your App
-//         </div>
-//       </SidebarFooter>
-//     </Sidebar>
-//   );
-// }
+			<SidebarFooter>
+				<p className="px-2 py-2 text-xs text-sidebar-foreground/70">ArogyAI Dashboard</p>
+			</SidebarFooter>
+		</Sidebar>
+	)
+}

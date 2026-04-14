@@ -1,0 +1,185 @@
+/* SECTION BACKGROUND */
+.section {
+  padding: 100px 8%;
+  min-height: 5vh;
+  width: 100%;
+  border: #dad7d7 solid 1px;
+  border-radius: 50px;
+
+  /* background: radial-gradient(circle at top, #1a1a2e, #0f0f1a); */
+  background: rgb(248, 245, 245);/* SECTION */
+  .section {
+    padding: 100px 8%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* GRID */
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    width: 100%;
+  }
+  
+  /* CARD */
+  .card {
+    padding: 28px;
+    border-radius: 20px;
+  
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+  
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  
+    transition: all 0.4s ease;
+  
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* SUBTLE GRADIENT GLOW */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(0, 200, 255, 0.15),
+      transparent
+    );
+  
+    opacity: 0;
+    transition: 0.4s;
+  }
+  
+  /* HOVER EFFECT */
+  .card:hover {
+    transform: translateY(-10px) scale(1.02);
+  
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  
+    border: 1px solid rgba(0, 200, 255, 0.3);
+  }
+  
+  .card:hover::before {
+    opacity: 1;
+  }
+  
+  /* TITLE */
+  .card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  
+    background: linear-gradient(to right, #007cf0, #00dfd8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* DESCRIPTION */
+  .card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GRID CONTAINER */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* CARD DESIGN */
+.card {
+  padding: 28px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #fff;
+
+  transition: all 0.4s ease;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* GLOW EFFECT */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 255, 255, 0.2),
+    transparent
+  );
+
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* HOVER MAGIC ✨ */
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+
+  border: 1px solid rgba(0, 255, 255, 0.5);
+
+  box-shadow: 0 20px 40px rgba(0, 255, 255, 0.15);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* TEXT STYLING */
+.card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+
+  background: linear-gradient(to right, #00f5ff, #7b61ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cfcfcf;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
