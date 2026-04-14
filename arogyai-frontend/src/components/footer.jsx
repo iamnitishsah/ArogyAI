@@ -1,7 +1,13 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { use } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 const Footer = () => {
+
+  const navigate = useNavigate();
+
+  const handleClickOnLogo = () => {
+    navigate("/");
+  }
   return (
     <footer className="bg-gray-800 border-t">
       <div className="max-w-6xl mx-auto px-6 py-12">
@@ -10,7 +16,7 @@ const Footer = () => {
 
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <img src="/ArogyAI-logo.png" alt="ArogyAI Logo" className="w-8 h-8" />
+              <img src="/ArogyAI-logo.png" alt="ArogyAI Logo" className="w-8 h-8" onClick={handleClickOnLogo}/>
               <span className="font-semibold text-lg text-gray-300">ArogyAI</span>
             </div>
             <p className="text-sm text-gray-400 max-w-xs">

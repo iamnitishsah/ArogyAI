@@ -50,8 +50,6 @@ export default function DashboardSummary({
 
   return (
     <section className="space-y-8">
-
-      {/* HEADER */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-semibold text-gray-800">
@@ -62,14 +60,14 @@ export default function DashboardSummary({
           </p>
         </div>
 
-        {/* Upload Button */}
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl 
+        <label
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl 
         bg-blue-500
         px-5 py-2.5 text-sm font-semibold text-white 
         shadow-md hover:shadow-lg 
         hover:from-blue-600 hover:to-indigo-700 
-        active:scale-95 transition-all duration-200">
-
+        active:scale-95 transition-all duration-200"
+        >
           📤 Upload Report (PDF)
           <input
             type="file"
@@ -82,7 +80,6 @@ export default function DashboardSummary({
         </label>
       </div>
 
-      {/* STATUS MESSAGES */}
       {(isUploading || isAnalyzing) && (
         <div className="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-700 shadow-sm">
           ⏳ {isUploading ? "Uploading reports..." : "Analyzing reports..."}
@@ -101,37 +98,29 @@ export default function DashboardSummary({
         </div>
       )}
 
-{/* DASHBOARD OVERVIEW */}
-<div className="rounded-2xl border border-blue-100 bg-linear-to-r from-blue-50 to-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-blue-100 bg-linear-to-r from-blue-50 to-white p-5 shadow-sm">
 
-  {/* Header */}
-  <div className="flex items-center gap-3 mb-3">
-    <div className="p-2 rounded-lg bg-blue-100 text-blue-600">
-      📊
-    </div>
-    <h2 className="text-lg font-semibold text-gray-800">
-      Health Overview
-    </h2>
-  </div>
+        <div className="flex items-center gap-3 mb-3">
+          <div className="p-2 rounded-lg bg-blue-100 text-blue-600">📊</div>
+          <h2 className="text-2xl font-semibold text-gray-800">
+            Health Overview
+          </h2>
+        </div>
 
-  {/* Content */}
-  <p className="text-sm text-gray-600 leading-relaxed">
-    {reports.length
-      ? (analysis?.summary?.overview ??
-        "Your reports have been uploaded successfully. Analysis results are ready.")
-      : "Upload your medical reports to get a personalized health overview and insights."}
-  </p>
+        <p className="text-md text-gray-600 leading-relaxed">
+          {reports.length
+            ? (analysis?.summary?.overview ??
+              "Your reports have been uploaded successfully. Analysis results are ready.")
+            : "Upload your medical reports to get a personalized health overview and insights."}
+        </p>
 
-  {/* Optional subtle divider */}
-  <div className="mt-4 h-px w-full bg-blue-100"></div>
+        <div className="mt-4 h-px w-full bg-blue-100"></div>
 
-  {/* Footer hint */}
-  <p className="mt-3 text-xs text-blue-500">
-    AI-generated summary based on your uploaded reports
-  </p>
-</div>
+        <p className="mt-3 text-xs text-blue-500">
+          AI-generated summary based on your uploaded reports
+        </p>
+      </div>
 
-      {/* SUMMARY CARDS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summaryCards.map((item) => (
           <div
@@ -140,22 +129,24 @@ export default function DashboardSummary({
           >
             <div className="flex items-center justify-between">
               <div className={`p-2 rounded-lg ${item.bg}`}>
-                {item.icon}
+              <div className="flex justify-center items-center gap-2 text-lg">
+              <span>{item.icon} </span>
+              <span>{item.label}</span>
+              </div>
+              
               </div>
               <span className={`text-2xl font-bold ${item.color}`}>
                 {item.value}
               </span>
             </div>
 
-            <p className="mt-3 text-sm text-gray-500">{item.label}</p>
+            
           </div>
         ))}
       </div>
 
-      {/* BIOMARKERS + RECOMMENDATIONS */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
-        {/* BIOMARKERS */}
         <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h3 className="text-lg font-semibold text-gray-800 mb-3">
             🧪 Top Biomarkers
@@ -166,9 +157,7 @@ export default function DashboardSummary({
               Upload reports to view biomarkers.
             </p>
           ) : (analysis?.biomarkers?.length ?? 0) === 0 ? (
-            <p className="text-sm text-gray-500">
-              Analysis in progress...
-            </p>
+            <p className="text-sm text-gray-500">Analysis in progress...</p>
           ) : (
             <div className="space-y-3">
               {(analysis?.biomarkers ?? []).slice(0, 4).map((item, idx) => (
@@ -177,21 +166,15 @@ export default function DashboardSummary({
                   className="flex justify-between items-center rounded-lg border border-gray-100 p-3 bg-gray-50"
                 >
                   <div>
-                    <p className="font-medium text-gray-800">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      {item.normalRange}
-                    </p>
+                    <p className="font-medium text-gray-800">{item.name}</p>
+                    <p className="text-xs text-gray-500">{item.normalRange}</p>
                   </div>
 
                   <div className="text-right">
                     <p className="text-sm font-semibold text-gray-800">
                       {item.value} {item.unit}
                     </p>
-                    <p className="text-xs text-gray-500">
-                      {item.status}
-                    </p>
+                    <p className="text-xs text-gray-500">{item.status}</p>
                   </div>
                 </div>
               ))}
@@ -210,9 +193,7 @@ export default function DashboardSummary({
               Upload reports to receive recommendations.
             </p>
           ) : (analysis?.recommendations?.length ?? 0) === 0 ? (
-            <p className="text-sm text-gray-500">
-              Analysis in progress...
-            </p>
+            <p className="text-sm text-gray-500">Analysis in progress...</p>
           ) : (
             <ul className="space-y-3">
               {(analysis?.recommendations ?? [])
@@ -238,9 +219,7 @@ export default function DashboardSummary({
         </h3>
 
         {reports.length === 0 ? (
-          <p className="text-sm text-gray-500">
-            No reports uploaded yet.
-          </p>
+          <p className="text-sm text-gray-500">No reports uploaded yet.</p>
         ) : (
           <div className="space-y-3">
             {reports.map((report) => (
@@ -249,9 +228,7 @@ export default function DashboardSummary({
                 className="flex justify-between items-center rounded-lg border border-gray-100 p-3 bg-gray-50 hover:bg-gray-100 transition"
               >
                 <div>
-                  <p className="font-medium text-gray-800">
-                    {report.name}
-                  </p>
+                  <p className="font-medium text-gray-800">{report.name}</p>
                   <p className="text-xs text-gray-500">
                     {new Date(report.uploadedAt).toLocaleString()}
                   </p>
@@ -265,7 +242,6 @@ export default function DashboardSummary({
           </div>
         )}
       </div>
-
     </section>
   );
 }
