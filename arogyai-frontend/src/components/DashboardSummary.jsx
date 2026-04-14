@@ -1,5 +1,16 @@
 import { motion } from "framer-motion"
-import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
+import {
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts"
 import { Activity, AlertCircle, CheckCircle2, FileText, TrendingUp } from "lucide-react"
 
 const noReportsMessage = "No reports yet, please submit to get dashboard insights."
@@ -200,7 +211,7 @@ export default function DashboardSummary({
         initial="hidden"
         animate="visible"
       >
-        {summaryCards.map((item, idx) => {
+        {summaryCards.map((item) => {
           const IconComponent = statIconMap[item.icon]
           return (
             <motion.article
@@ -223,79 +234,6 @@ export default function DashboardSummary({
         })}
       </motion.div>
 
-          <h3 className="text-base font-semibold text-card-foreground">Top Biomarkers</h3>
-          {reports.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">
-              No reports yet, please submit to get biomarker insights.
-            </p>
-          ) : (analysis?.biomarkers?.length ?? 0) === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">
-              Reports uploaded. Biomarkers will appear after analysis finishes.
-            </p>
-          ) : (
-            <div className="mt-4">
-              {biomarkerTrendData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={biomarkerTrendData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                    <XAxis dataKey="name" stroke="#888" fontSize={12} />
-                    <YAxis stroke="#888" fontSize={12} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#1f2937",
-                        border: "1px solid #4f46e5",
-                        borderRadius: "8px",
-                      }}
-                      labelStyle={{ color: "#fff" }}
-                    />
-                    <Bar dataKey="value" fill="#3b82f6" radius={[8, 8, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              ) : (
-                <p className="text-sm text-muted-foreground">No biomarker data available</p>
-              )}
-            </div>
-          )}
-        </article>
-
-        <article className="rounded-xl border border-border bg-card p-4 backdrop-blur-sm hover:shadow-lg transition-shadow">
-          <h3 className="text-base font-semibold text-card-foreground flex items-center gap-2">
-            <AlertCircle size={18} className="text-red-500" />
-            Alert Status
-          </h3>
-          {reports.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">
-              No reports yet, please submit to get alert insights.
-            </p>
-          ) : criticalityData.some(d => d.value > 0) ? (
-            <div className="mt-4">
-              <ResponsiveContainer width="100%" height={250}>
-                <PieChart>
-                  <Pie
-                    data={criticalityData}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    label={({ name, value }) => `${name}: ${value}`}
-                    outerRadius={80}
-                    fill="#8884d8"
-                    dataKey="value"
-                  >
-                    {colors.map((color, index) => (
-                      <Cell key={`cell-${index}`} fill={color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <p className="mt-2 text-sm text-green-600">All biomarkers are within normal ranges! ✓</p>
-          )}
-        </article>
-      </div>
-
-      {/* Charts Section */}
       {reports.length > 0 && (
         <motion.div
           className="grid grid-cols-1 gap-4 lg:grid-cols-2"
@@ -303,102 +241,121 @@ export default function DashboardSummary({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          {/* Top Biomarkers List */}
           <article className="rounded-xl border-2 border-green-500/30 bg-linear-to-br from-green-500/10 to-emerald-500/10 p-6 backdrop-blur-sm hover:shadow-lg transition-shadow">
             <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
               <Activity size={20} className="text-green-600" />
-              Top Biomarkers
+              Biomarker Trends
             </h3>
-            {(analysis?.biomarkers?.length ?? 0) === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Biomarkers will appear after analysis finishes.
-              </p>
+            {biomarkerTrendData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={280}>
+                <BarChart data={biomarkerTrendData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis dataKey="name" stroke="#888" fontSize={12} />
+                  <YAxis stroke="#888" fontSize={12} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#1f2937",
+                      border: "1px solid #4f46e5",
+                      borderRadius: "8px",
+                    }}
+                    labelStyle={{ color: "#fff" }}
+                  />
+                  <Bar dataKey="value" fill="#3b82f6" radius={[8, 8, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
             ) : (
-              <div className="space-y-3">
-                {(analysis?.biomarkers ?? []).slice(0, 4).map((item, idx) => (
-                  <motion.div
-                    key={`${item.name}-${idx}`}
-                    className="rounded-lg border border-green-500/20 bg-white/10 p-3 text-sm hover:bg-white/20 transition-colors"
-                    whileHover={{ x: 5 }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="font-medium text-foreground">{item.name}</p>
-                      <span className="text-xs px-2 py-1 bg-green-500/30 text-green-700 rounded-full">
-                        {item.status}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {item.value} {item.unit} • Range: {item.normalRange}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+              <p className="text-sm text-muted-foreground">Biomarkers will appear after analysis finishes.</p>
             )}
           </article>
 
-          {/* Recommendations Preview */}
-          <article className="rounded-xl border-2 border-purple-500/30 bg-linear-to-br from-purple-500/10 to-indigo-500/10 p-6 backdrop-blur-sm hover:shadow-lg transition-shadow">
+          <article className="rounded-xl border-2 border-red-500/30 bg-linear-to-br from-red-500/10 to-pink-500/10 p-6 backdrop-blur-sm hover:shadow-lg transition-shadow">
             <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
-              <CheckCircle2 size={20} className="text-purple-600" />
-              Recommendations
+              <AlertCircle size={20} className="text-red-500" />
+              Alert Distribution
             </h3>
-            {(analysis?.recommendations?.length ?? 0) === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Recommendations will appear after analysis finishes.
-              </p>
-            ) : (
-              <ul className="space-y-2 text-sm">
-                {(analysis?.recommendations ?? []).slice(0, 4).map((item, idx) => (
-                  <motion.li
-                    key={`${item}-${idx}`}
-                    className="rounded-lg border border-purple-500/20 bg-white/10 p-3 text-foreground hover:bg-white/20 transition-colors flex items-start gap-2"
-                    whileHover={{ x: 5 }}
+            {criticalityData.some((item) => item.value > 0) ? (
+              <ResponsiveContainer width="100%" height={280}>
+                <PieChart>
+                  <Pie
+                    data={criticalityData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={90}
+                    label={({ name, value }) => `${name}: ${value}`}
                   >
-                    <span className="text-purple-600 mt-1">→</span>
-                    <span>{item}</span>
-                  </motion.li>
-                ))}
-              </ul>
+                    {criticalityData.map((_, index) => (
+                      <Cell key={`cell-${index}`} fill={[pieColors[0], pieColors[1], pieColors[2]][index % pieColors.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <p className="text-sm text-green-600">All biomarkers are within normal ranges! ✓</p>
             )}
           </article>
         </motion.div>
       )}
 
-      {/* Uploaded Reports */}
-      {reports.length > 0 && (
-        <motion.article
-          className="rounded-xl border-2 border-blue-500/30 bg-linear-to-br from-blue-500/10 to-cyan-500/10 p-6 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
+      <motion.div
+        className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <article className="rounded-xl border-2 border-green-500/30 bg-linear-to-br from-green-500/10 to-emerald-500/10 p-6 backdrop-blur-sm hover:shadow-lg transition-shadow">
           <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
-            <FileText size={20} className="text-blue-600" />
-            Recent Uploads
+            <Activity size={20} className="text-green-600" />
+            Top Biomarkers
           </h3>
-          <div className="space-y-2">
-            {reports.slice(-5).reverse().map((report, idx) => (
-              <motion.div
-                key={report.id}
-                className="rounded-lg border border-blue-500/20 bg-white/10 p-3 text-sm hover:bg-white/20 transition-colors"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <div className="flex items-center justify-between">
-                  <p className="font-medium text-foreground truncate">{report.name}</p>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">
-                    {(report.size / 1024).toFixed(1)} KB
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {new Date(report.uploadedAt).toLocaleString()}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.article>
-      )}
+          {(analysis?.biomarkers?.length ?? 0) === 0 ? (
+            <p className="text-sm text-muted-foreground">No biomarkers available yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {(analysis?.biomarkers ?? []).slice(0, 4).map((item, idx) => (
+                <motion.div
+                  key={`${item.name}-${idx}`}
+                  className="rounded-lg border border-green-500/20 bg-white/10 p-3 text-sm hover:bg-white/20 transition-colors"
+                  whileHover={{ x: 5 }}
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-medium text-foreground">{item.name}</p>
+                    <span className="text-xs px-2 py-1 bg-green-500/30 text-green-700 rounded-full">{item.status}</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {item.value} {item.unit} • Range: {item.normalRange}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </article>
+
+        <article className="rounded-xl border-2 border-purple-500/30 bg-linear-to-br from-purple-500/10 to-indigo-500/10 p-6 backdrop-blur-sm hover:shadow-lg transition-shadow">
+          <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
+            <CheckCircle2 size={20} className="text-purple-600" />
+            Recommendations
+          </h3>
+          {(analysis?.recommendations?.length ?? 0) === 0 ? (
+            <p className="text-sm text-muted-foreground">No recommendations available yet.</p>
+          ) : (
+            <ul className="space-y-2 text-sm">
+              {(analysis?.recommendations ?? []).slice(0, 4).map((item, idx) => (
+                <motion.li
+                  key={`${item}-${idx}`}
+                  className="rounded-lg border border-purple-500/20 bg-white/10 p-3 text-foreground hover:bg-white/20 transition-colors flex items-start gap-2"
+                  whileHover={{ x: 5 }}
+                >
+                  <span className="text-purple-600 mt-1">→</span>
+                  <span>{item}</span>
+                </motion.li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </motion.div>
     </section>
   )
 }
