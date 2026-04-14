@@ -11,9 +11,6 @@ import ContactUs from "./pages/NavbarPages/ContactUs";
 import Help from "./pages/NavbarPages/Help";
 import HowToUse from "./pages/NavbarPages/HowToUse";
 
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Dashboard from "./pages/Dashboard";
-
 
 function App() {
   const isLoggedIn = Boolean(getStoredUser());

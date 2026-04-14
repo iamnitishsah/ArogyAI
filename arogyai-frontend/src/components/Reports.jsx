@@ -9,8 +9,13 @@ export default function Reports({ reports, analysis, onUploadReports, onDeleteRe
     <section className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-semibold text-foreground">Reports</h1>
-        <label className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-card-foreground hover:bg-accent hover:text-accent-foreground">
-          Upload Report (PDF)
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl 
+bg-blue-500 
+px-5 py-2.5 text-sm font-semibold text-white 
+shadow-md hover:shadow-lg 
+hover:from-blue-600 hover:to-indigo-700 
+active:scale-95 transition-all duration-200">
+          📤 Upload Report (PDF)
           <input
             type="file"
             accept="application/pdf"

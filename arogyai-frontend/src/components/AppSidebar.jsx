@@ -24,6 +24,7 @@ export function AppSidebar({ activeSection, onSelectSection }) {
 		<Sidebar collapsible="icon">
 			<SidebarHeader>
 				<div className="px-2 py-2 text-lg font-semibold text-sidebar-foreground">ArogyAI</div>
+
 			</SidebarHeader>
 
 			<SidebarContent>
