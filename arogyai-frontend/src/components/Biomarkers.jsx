@@ -38,10 +38,9 @@ export default function Biomarkers({ reports, analysis }) {
 
             // 🔥 Dynamic status color (important UX upgrade)
             const statusColor =
-              item.status?.toLowerCase().includes("high") ||
-              item.status?.toLowerCase().includes("low")
+              item.status == "critical"
                 ? "text-red-600 bg-red-50"
-                : "text-green-600 bg-green-50"
+                : item.status == "warning" ? "text-yellow-600 bg-yellow-50" : "text-green-600 bg-green-50"
 
             return (
               <article
