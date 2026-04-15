@@ -15,6 +15,7 @@ import {
   setStoredReports,
 } from "@/lib/storage"
 import { analyzeReportsWithGemini } from "@/lib/gemini"
+import Footer from "@/components/Footer"
 
 const sectionComponents = {
   dashboard: DashboardSummary,
@@ -134,8 +135,11 @@ export default function Dashboard() {
   )
 
   return (
+    <>
     <SidebarProvider>
-      <AppSidebar activeSection={activeSection} onSelectSection={setActiveSection} />
+    
+      <AppSidebar activeSection={activeSection} onSelectSection={setActiveSection}/>
+      
 
       <SidebarInset>
         <header className="flex h-14 items-center border-b border-border px-4">
@@ -147,5 +151,7 @@ export default function Dashboard() {
         </main>
       </SidebarInset>
     </SidebarProvider>
+    <Footer />
+    </>
   )
 }
