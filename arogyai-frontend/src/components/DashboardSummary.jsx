@@ -234,9 +234,9 @@ export default function DashboardSummary({
                   </p>
                 </div>
 
-                {/* <span className="text-xs text-blue-600 font-medium">
+                {/* <a className="text-xs text-blue-600 font-medium">
                   View
-                </span> */}
+                </a> */}
               </div>
             ))}
           </div>
